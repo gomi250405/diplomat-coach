@@ -47,7 +47,11 @@ jobs:
           base="origin/${{ github.base_ref }}"
           if git diff --quiet "$base"...HEAD -- plugins/ docs/ instructions/예인_프로젝트_지침_*; then
             echo "예인 쪽 내용 변경 없음"; exit 0; fi
-          old=$(git show "$base":.claude-plugin/marketplace.json | python3 -c 'import json,sys;print(json.load(sys.stdin)["plugins"][0]["version"])')
+          if git cat-file -e "$base":.claude-plugin/marketplace.json 2>/dev/null; then
+            old=$(git show "$base":.claude-plugin/marketplace.json | python3 -c 'import json,sys;print(json.load(sys.stdin)["plugins"][0]["version"])')
+          else
+            old="(없음)"
+          fi
           new=$(python3 -c 'import json;print(json.load(open(".claude-plugin/marketplace.json"))["plugins"][0]["version"])')
           echo "버전: $old → $new"
           if [ "$old" = "$new" ]; then
