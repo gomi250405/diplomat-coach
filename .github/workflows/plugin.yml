@@ -1,0 +1,76 @@
+name: plugin
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: references가 docs 최신본과 같은지
+        run: bash scripts/sync_references.sh --check
+
+      - name: 마켓플레이스·플러그인 JSON 검사
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          m = json.load(open(".claude-plugin/marketplace.json", encoding="utf-8"))
+          assert m["name"] and m["owner"]["name"] and m["plugins"], "marketplace 필수 필드 누락"
+          for e in m["plugins"]:
+              src = e["source"]
+              assert src.startswith("./") and ".." not in src, f"source 경로 오류: {src}"
+              pj = json.load(open(os.path.join(src, ".claude-plugin/plugin.json"), encoding="utf-8"))
+              assert pj["name"] == e["name"], f"이름 불일치: {e['name']} vs {pj['name']}"
+              assert "version" not in pj, "version은 marketplace.json에만 둔다"
+              assert e.get("version"), "marketplace 항목에 version 필요"
+              for d in os.listdir(os.path.join(src, "skills")):
+                  assert os.path.isfile(os.path.join(src, "skills", d, "SKILL.md")), f"SKILL.md 없음: {d}"
+          print("JSON OK")
+          PY
+
+      - name: claude plugin validate (참고용)
+        continue-on-error: true
+        run: npx -y @anthropic-ai/claude-code plugin validate .
+
+      - name: 내용이 바뀌었으면 버전도 올렸는지
+        if: github.event_name == 'pull_request'
+        run: |
+          base="origin/${{ github.base_ref }}"
+          if git diff --quiet "$base"...HEAD -- plugins/ docs/ instructions/예인_프로젝트_지침_*; then
+            echo "예인 쪽 내용 변경 없음"; exit 0; fi
+          if git cat-file -e "$base":.claude-plugin/marketplace.json 2>/dev/null; then
+            old=$(git show "$base":.claude-plugin/marketplace.json | python3 -c 'import json,sys;print(json.load(sys.stdin)["plugins"][0]["version"])')
+          else
+            old="(없음)"
+          fi
+          new=$(python3 -c 'import json;print(json.load(open(".claude-plugin/marketplace.json"))["plugins"][0]["version"])')
+          echo "버전: $old → $new"
+          if [ "$old" = "$new" ]; then
+            echo "::error::내용이 바뀌었는데 버전이 그대로야. bash scripts/bump_version.sh 를 돌려 커밋해. (버전이 같으면 예인 쪽은 업데이트를 받지 않는다)"
+            exit 1
+          fi
+
+  release:
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: .skill 묶어서 릴리스에 첨부 (예비 수단)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(python3 -c 'import json;print(json.load(open(".claude-plugin/marketplace.json"))["plugins"][0]["version"])')
+          if gh release view "v$v" >/dev/null 2>&1; then echo "v$v 이미 있음"; exit 0; fi
+          bash scripts/build_skill.sh
+          notes=$(awk '/^## /{n++} n==1' CHANGELOG.md)
+          gh release create "v$v" dist/diplomat-essay-coach.skill --title "v$v" --notes "$notes"

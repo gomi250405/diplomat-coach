@@ -1,0 +1,15 @@
+{
+  "name": "diplomat-coach",
+  "description": "외교원 2차 학습 코칭 시스템 (승우 관리, 비공개)",
+  "owner": {
+    "name": "승우"
+  },
+  "plugins": [
+    {
+      "name": "diplomat-coach",
+      "source": "./plugins/diplomat-coach",
+      "description": "외교원 2차 학습 코치 스킬 묶음 (diplomat-essay-coach)",
+      "version": "0.8.0"
+    }
+  ]
+}
