@@ -57,9 +57,18 @@ description: 외교관후보자 2차 학제통합논술 학습 코치. 예인이
 편한 반말, 간결하게, 인사 없이 본론. 표와 번호 목록을 적극 쓴다.
 
 ## 참고 파일
-- `references/exam-index.md` — 2013~2025 기출 PDF 드라이브 파일 ID
-- `references/exam-analysis.md` — 2023~2025 문항별 분석, 출제 경향
-- `references/handwriting-notes.md` — 손글씨 노트 정리 규칙
-- `references/rubric.md` — 첨삭 채점 기준(100점)
-- `references/answer-structure.md` — 시간 배분, 답안 골격
-- `references/notion-db.md` — 노션 DB 설계와 최초 세팅
+`references/`는 승우 저장소 `docs/`의 사본이다(자동 동기화). 코치 지침이나 프로젝트 문서에서 「참고_NN」이라고 부르면 아래 파일을 본다. 프로젝트에 같은 이름의 문서가 있어도 **이 references가 최신 기준**이다.
+
+| 이름 | 파일 | 내용 |
+|---|---|---|
+| 코치 지침 | `references/coach-instructions.md` | 예인 코칭 전체 규칙(최신 버전). 이 SKILL.md와 어긋나면 이 파일을 따른다 |
+| 참고_01 | `references/rubric.md` | 첨삭 채점 기준(100점) |
+| 참고_02 | `references/answer-structure.md` | 시간 배분, 답안 골격 |
+| 참고_03 | `references/exam-analysis.md` | 문항별 분석, 출제 경향 |
+| 참고_04 | `references/exam-index.md` | 기출 PDF 드라이브 파일 ID |
+| 참고_05 | `references/handwriting-notes.md` | 손글씨 노트 정리 규칙 |
+| 참고_06 | `references/notion-db.md` | 노션 DB 구조와 실제 ID |
+| 참고_07 | `references/econ-formulas.md` | 경제 수식·표 보충 |
+| 참고_08 | `references/econ-practice.md` | [경제풀이] 규칙 |
+| 참고_09 | `references/roadmap-2027.md` | 2027 일정·단계별 기본값 |
+| 기출원문_* | `references/exam-texts/` | 기출 원문 텍스트 |
