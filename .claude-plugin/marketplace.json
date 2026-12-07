@@ -10,6 +10,13 @@
       "source": "./plugins/diplomat-coach",
       "description": "외교원 2차 학습 코치 스킬 묶음 (diplomat-essay-coach)",
       "version": "0.8.0"
+    },
+    {
+      "name": "coach-admin",
+      "source": "./plugins/coach-admin",
+      "description": "승우 전용: 예인 노션 학습 DB 읽기 전용 조회(notion-yein). 예인은 설치하지 않음.",
+      "version": "0.1.0",
+      "defaultEnabled": false
     }
   ]
 }

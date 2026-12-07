@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "notion-yein": {
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server@2.6.1"],
+      "env": {
+        "NOTION_TOKEN": "${user_config.notion_token}"
+      }
+    }
+  }
+}
