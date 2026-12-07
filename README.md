@@ -14,7 +14,7 @@ plugins/coach-admin/              승우 전용: 예인 노션 DB 읽기 전용 
 CLAUDE.md                         코치 지침 (예인을 코칭하는 Claude가 읽음)
 CHANGELOG.md                      버전별 변경 기록
 instructions/
-  예인_프로젝트_지침_v0.8.md       코치 지침 원본 (→ references/coach-instructions.md)
+  예인_프로젝트_지침_v0.9.md       코치 지침 원본 (→ references/coach-instructions.md)
   예인_프로젝트_지침_고정.md       예인 프로젝트 지침 칸에 한 번만 붙여 넣는 고정판
   오빠_프로젝트_지침.md            승우의 유지보수용 프로젝트 지침
 docs/
