@@ -2,6 +2,13 @@
 
 새 항목은 맨 위에 쓴다. 형식: 날짜 · 버전 · 바뀐 것 · 예인이 할 일.
 
+## 2026-12-08 · coach-admin 0.1.1 (diplomat-coach 그대로) · 클라우드에서 노션 직접 호출 안내
+**바뀐 것**
+- coach-admin README 2-1절: 클라우드 프로젝트에서는 환경 네트워크 시크릿으로 api.notion.com을 curl로 직접 호출. 읽기(학습 DB·하위 DB 4개·주간 리포트) 검증 완료, 쓰기 거절은 미판별.
+
+**예인이 할 일**
+- [ ] 노션 통합 「승우-읽기전용」 기능(Capabilities)이 「콘텐츠 읽기」만인지 확인
+
 ## 2026-12-07 · coach-admin 0.1.0 (diplomat-coach 0.8.0 그대로) · 승우 전용 노션 조회 플러그인
 **바뀐 것**
 - 마켓플레이스에 두 번째 플러그인 `coach-admin` 추가(`defaultEnabled: false`). 예인 플러그인 `diplomat-coach`는 내용·버전 그대로.

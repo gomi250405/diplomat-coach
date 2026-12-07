@@ -15,7 +15,7 @@
       "name": "coach-admin",
       "source": "./plugins/coach-admin",
       "description": "승우 전용: 예인 노션 학습 DB 읽기 전용 조회(notion-yein). 예인은 설치하지 않음.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "defaultEnabled": false
     }
   ]
