@@ -2,6 +2,13 @@
 
 새 항목은 맨 위에 쓴다. 형식: 날짜 · 버전 · 바뀐 것 · 예인이 할 일.
 
+## 2026-12-08 · coach-admin 0.1.1 (diplomat-coach 그대로) · 클라우드에서 노션 직접 호출 안내
+**바뀐 것**
+- coach-admin README 2-1절: 클라우드 프로젝트에서는 환경 네트워크 시크릿으로 api.notion.com을 curl로 직접 호출. 읽기(학습 DB·하위 DB 4개·주간 리포트) 검증 완료, 쓰기 거절은 미판별.
+
+**예인이 할 일**
+- [ ] 노션 통합 「승우-읽기전용」 기능(Capabilities)이 「콘텐츠 읽기」만인지 확인
+
 ## 2026-12-07 · coach-admin 0.1.0 (diplomat-coach 0.8.0 그대로) · 승우 전용 노션 조회 플러그인
 **바뀐 것**
 - 마켓플레이스에 두 번째 플러그인 `coach-admin` 추가(`defaultEnabled: false`). 예인 플러그인 `diplomat-coach`는 내용·버전 그대로.
@@ -9,7 +16,6 @@
 - 공식 호스티드 MCP(mcp.notion.com)는 게스트 연결이 막혀 있어(노션 공식 FAQ) 토큰 방식으로 감.
 - CI: 버전 검사를 플러그인별로(diplomat-coach는 plugins/diplomat-coach·docs·예인 지침, coach-admin은 자기 폴더만). skills 없는 플러그인 허용, `.mcp.json` JSON 검사 추가.
 - `scripts/bump_version.sh`: 두 번째 인자로 플러그인 이름(기본 diplomat-coach).
-- coach-admin README 2-1절: 클라우드 프로젝트에서는 환경 네트워크 시크릿으로 api.notion.com을 curl로 직접 호출(읽기 검증 완료, 쓰기 거절은 통합 설정 화면으로 확인 필요).
 
 **예인이 할 일**
 - [ ] 노션에서 읽기 전용 내부 통합을 만들어 「외교원 2차 학습 DB」에 연결하고 토큰을 승우에게 전달 (`plugins/coach-admin/README.md` 1절)
