@@ -9,6 +9,7 @@
 - 공식 호스티드 MCP(mcp.notion.com)는 게스트 연결이 막혀 있어(노션 공식 FAQ) 토큰 방식으로 감.
 - CI: 버전 검사를 플러그인별로(diplomat-coach는 plugins/diplomat-coach·docs·예인 지침, coach-admin은 자기 폴더만). skills 없는 플러그인 허용, `.mcp.json` JSON 검사 추가.
 - `scripts/bump_version.sh`: 두 번째 인자로 플러그인 이름(기본 diplomat-coach).
+- coach-admin README 2-1절: 클라우드 프로젝트에서는 환경 네트워크 시크릿으로 api.notion.com을 curl로 직접 호출(읽기 검증 완료, 쓰기 거절은 통합 설정 화면으로 확인 필요).
 
 **예인이 할 일**
 - [ ] 노션에서 읽기 전용 내부 통합을 만들어 「외교원 2차 학습 DB」에 연결하고 토큰을 승우에게 전달 (`plugins/coach-admin/README.md` 1절)

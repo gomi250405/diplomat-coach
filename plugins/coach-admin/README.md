@@ -38,6 +38,20 @@ claude plugin enable coach-admin@diplomat-coach   # 마켓플레이스에서 기
 - 쓰는 법: "notion-yein으로 예인 학습기록 최근 7일 조회해 줘"처럼 서버 이름을 말한다. 승우 기본 노션과 헷갈리지 않게.
 - CLI로 설치한 플러그인은 그 컴퓨터에만 남고 claude.ai 계정에 올라가지 않는다(공식 문서). 예인 쪽과 안 섞인다.
 
+## 2-1. 클라우드(claude.ai/code 프로젝트)에서 쓰는 법: 플러그인 없이 직접 호출
+- 이 저장소를 연결한 Claude Code 프로젝트는 클라우드 환경 「diplomat-coach (예인 노션 읽기)」에서 돈다.
+- 그 환경은 네트워크가 `api.notion.com`만 허용되고, 네트워크 시크릿(Authorization Bearer)에 1절의 읽기 전용 토큰이 들어 있다. 프록시가 헤더를 붙이므로 토큰 값을 코드·명령에 쓰지 않는다.
+- 그래서 클라우드에서는 `notion-yein` MCP 서버 없이 curl로 노션 API를 바로 부른다. `Notion-Version` 헤더만 넣는다.
+```bash
+curl -sS https://api.notion.com/v1/users/me -H 'Notion-Version: 2025-09-03'
+curl -sS -X POST https://api.notion.com/v1/data_sources/<data source ID>/query \
+  -H 'Notion-Version: 2025-09-03' -H 'Content-Type: application/json' -d '{"page_size":20}'
+```
+- data source ID는 참고_06 그대로(`collection://` 뒤 부분).
+- 2026-12-07 검증: users/me·search·DB 4개(개념노트·기출문항·학습기록·경제풀이 문항)·주간 리포트 페이지 조회 모두 200.
+- 이 경로엔 2차 안전장치(훅)가 없다. 쓰기(POST /v1/pages, PATCH, DELETE, 댓글)는 보내지 않는다. 쓰기 차단은 토큰 권한(Read content만)에 기댄다.
+- 쓰기 거절은 실제 쓰기로는 확인 안 함(데이터를 바꿀 수 있어서). 없는 속성으로 PATCH·POST하면 권한 오류(403)가 아니라 검증 오류(400)가 먼저 나서 판별이 안 된다. 예인 통합 설정의 기능(Capabilities)이 「콘텐츠 읽기」만인지 화면으로 확인할 것.
+
 ## 3. 읽기 전용 원칙
 - 1차: 토큰 권한이 Read content뿐 → 노션 API가 쓰기를 거절.
 - 2차: `hooks/hooks.json`이 쓰기 도구 호출을 막음(Claude Code에서만 작동).
@@ -48,6 +62,6 @@ claude plugin enable coach-admin@diplomat-coach   # 마켓플레이스에서 기
 | 항목 | 현재 판단 |
 |---|---|
 | claude.ai 채팅·Projects에서 이 서버가 뜨는지 | 안 뜰 가능성이 큼. 공식 문서상 로컬에서 도는 커넥터(Runs in each session)는 Claude Code와 데스크톱 Cowork에서만 작동, 채팅은 아님. 그래서 Claude Code 로컬 전용으로 설계 |
-| Claude Code 클라우드 세션(claude.ai/code)에서 | 미확인. 계정 동기화 플러그인만 들어오고, 민감 userConfig 입력 경로도 불명 |
+| Claude Code 클라우드 세션(claude.ai/code)에서 | 플러그인 대신 환경 네트워크 시크릿으로 직접 호출(2-1절). 플러그인 자체가 클라우드에서 뜨는지는 여전히 미확인 |
 | 예인 쪽 Sync automatically가 같은 마켓플레이스의 **새 플러그인**을 자동 설치하는지 | 문서에는 "설치한 플러그인이 업데이트된다"까지만 있음. 안전장치로 마켓플레이스 항목에 `defaultEnabled: false`. 예인 Plugins 목록에 coach-admin이 보이면 설치하지 말라고만 하면 됨 |
 | 쓰기 도구 이름 | `@notionhq/notion-mcp-server@2.6.1`의 OpenAPI operationId 기준. 버전 올리면 hooks 매처 다시 확인 |
