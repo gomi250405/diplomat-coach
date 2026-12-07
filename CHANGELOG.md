@@ -2,6 +2,18 @@
 
 새 항목은 맨 위에 쓴다. 형식: 날짜 · 버전 · 바뀐 것 · 예인이 할 일.
 
+## 2026-12-07 · coach-admin 0.1.0 (diplomat-coach 0.8.0 그대로) · 승우 전용 노션 조회 플러그인
+**바뀐 것**
+- 마켓플레이스에 두 번째 플러그인 `coach-admin` 추가(`defaultEnabled: false`). 예인 플러그인 `diplomat-coach`는 내용·버전 그대로.
+- `plugins/coach-admin/`: MCP 서버 `notion-yein`(노션 공식 로컬 서버 `@notionhq/notion-mcp-server@2.6.1`, 예인이 만든 읽기 전용 통합 토큰 사용), 쓰기 도구 차단 훅, README(설치·토큰 발급·읽기 전용 원칙·확인 필요 목록).
+- 공식 호스티드 MCP(mcp.notion.com)는 게스트 연결이 막혀 있어(노션 공식 FAQ) 토큰 방식으로 감.
+- CI: 버전 검사를 플러그인별로(diplomat-coach는 plugins/diplomat-coach·docs·예인 지침, coach-admin은 자기 폴더만). skills 없는 플러그인 허용, `.mcp.json` JSON 검사 추가.
+- `scripts/bump_version.sh`: 두 번째 인자로 플러그인 이름(기본 diplomat-coach).
+
+**예인이 할 일**
+- [ ] 노션에서 읽기 전용 내부 통합을 만들어 「외교원 2차 학습 DB」에 연결하고 토큰을 승우에게 전달 (`plugins/coach-admin/README.md` 1절)
+- [ ] Plugins 목록에 coach-admin이 보여도 설치하지 않기
+
 ## 2026-12-04 · v0.8 (플러그인 0.8.0) · 자동 업데이트 배포 구조
 **바뀐 것**
 - 저장소를 Claude 플러그인 마켓플레이스로 바꿈: `.claude-plugin/marketplace.json`, `plugins/diplomat-coach/`. 스킬은 `plugins/diplomat-coach/skills/diplomat-essay-coach/`로 옮김(`.claude/skills/`는 링크).

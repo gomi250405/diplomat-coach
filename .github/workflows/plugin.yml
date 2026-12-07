@@ -32,8 +32,12 @@ jobs:
               assert pj["name"] == e["name"], f"이름 불일치: {e['name']} vs {pj['name']}"
               assert "version" not in pj, "version은 marketplace.json에만 둔다"
               assert e.get("version"), "marketplace 항목에 version 필요"
-              for d in os.listdir(os.path.join(src, "skills")):
-                  assert os.path.isfile(os.path.join(src, "skills", d, "SKILL.md")), f"SKILL.md 없음: {d}"
+              sk = os.path.join(src, "skills")
+              for d in (os.listdir(sk) if os.path.isdir(sk) else []):
+                  assert os.path.isfile(os.path.join(sk, d, "SKILL.md")), f"SKILL.md 없음: {d}"
+              mcp = os.path.join(src, ".mcp.json")
+              if os.path.exists(mcp):
+                  json.load(open(mcp, encoding="utf-8"))
           print("JSON OK")
           PY
 
@@ -41,23 +45,38 @@ jobs:
         continue-on-error: true
         run: npx -y @anthropic-ai/claude-code plugin validate .
 
-      - name: 내용이 바뀌었으면 버전도 올렸는지
+      - name: 내용이 바뀌었으면 버전도 올렸는지 (플러그인별)
         if: github.event_name == 'pull_request'
+        env:
+          BASE: origin/${{ github.base_ref }}
         run: |
-          base="origin/${{ github.base_ref }}"
-          if git diff --quiet "$base"...HEAD -- plugins/ docs/ instructions/예인_프로젝트_지침_*; then
-            echo "예인 쪽 내용 변경 없음"; exit 0; fi
-          if git cat-file -e "$base":.claude-plugin/marketplace.json 2>/dev/null; then
-            old=$(git show "$base":.claude-plugin/marketplace.json | python3 -c 'import json,sys;print(json.load(sys.stdin)["plugins"][0]["version"])')
-          else
-            old="(없음)"
-          fi
-          new=$(python3 -c 'import json;print(json.load(open(".claude-plugin/marketplace.json"))["plugins"][0]["version"])')
-          echo "버전: $old → $new"
-          if [ "$old" = "$new" ]; then
-            echo "::error::내용이 바뀌었는데 버전이 그대로야. bash scripts/bump_version.sh 를 돌려 커밋해. (버전이 같으면 예인 쪽은 업데이트를 받지 않는다)"
-            exit 1
-          fi
+          python3 - <<'PY2'
+          import json, os, subprocess, sys
+          base = os.environ["BASE"]
+          def changed(paths):
+              return subprocess.run(["git", "diff", "--quiet", f"{base}...HEAD", "--", *paths]).returncode != 0
+          try:
+              old = json.loads(subprocess.check_output(["git", "show", f"{base}:.claude-plugin/marketplace.json"]))
+              oldv = {e["name"]: e.get("version") for e in old["plugins"]}
+          except subprocess.CalledProcessError:
+              oldv = {}
+          new = json.load(open(".claude-plugin/marketplace.json", encoding="utf-8"))
+          bad = False
+          for e in new["plugins"]:
+              name, src = e["name"], e["source"]
+              paths = [src[2:] if src.startswith("./") else src]
+              if name == "diplomat-coach":  # 예인에게 가는 내용
+                  paths += ["docs/", "instructions/예인_프로젝트_지침_*"]
+              if not changed(paths):
+                  print(f"{name}: 변경 없음"); continue
+              if name not in oldv:
+                  print(f"{name}: 새 플러그인 {e['version']}"); continue
+              print(f"{name}: {oldv[name]} → {e['version']}")
+              if oldv[name] == e["version"]:
+                  print(f"::error::{name} 내용이 바뀌었는데 버전이 그대로야. bash scripts/bump_version.sh [patch|minor] {name} 를 돌려 커밋해.")
+                  bad = True
+          sys.exit(1 if bad else 0)
+          PY2
 
   release:
     needs: check
@@ -69,7 +88,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v=$(python3 -c 'import json;print(json.load(open(".claude-plugin/marketplace.json"))["plugins"][0]["version"])')
+          v=$(python3 -c 'import json;print(next(e["version"] for e in json.load(open(".claude-plugin/marketplace.json"))["plugins"] if e["name"]=="diplomat-coach"))')
           if gh release view "v$v" >/dev/null 2>&1; then echo "v$v 이미 있음"; exit 0; fi
           bash scripts/build_skill.sh
           notes=$(awk '/^## /{n++} n==1' CHANGELOG.md)

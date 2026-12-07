@@ -9,6 +9,7 @@
 .claude-plugin/marketplace.json   마켓플레이스 목록 + 플러그인 버전 (버전 올려야 예인 쪽 업데이트)
 plugins/diplomat-coach/           플러그인
   skills/diplomat-essay-coach/    스킬 (SKILL.md + references/ ← docs·지침 자동 복사)
+plugins/coach-admin/              승우 전용: 예인 노션 DB 읽기 전용 조회(notion-yein). 예인은 설치 안 함. README 참고
 .claude/skills/diplomat-essay-coach  → 위 스킬로 가는 링크 (Claude Code용)
 CLAUDE.md                         코치 지침 (예인을 코칭하는 Claude가 읽음)
 CHANGELOG.md                      버전별 변경 기록

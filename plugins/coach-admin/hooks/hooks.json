@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__plugin_coach-admin_notion-yein__API-(create|delete|move|patch|post-page|update).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'notion-yein은 읽기 전용이야. 예인 노션에 쓰는 작업은 예인 쪽 Claude가 한다.' >&2; exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}
