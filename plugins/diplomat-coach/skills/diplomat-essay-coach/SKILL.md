@@ -73,6 +73,7 @@ description: 외교관후보자 2차 학제통합논술 학습 코치. 예인이
 | 참고_07 | `references/econ-formulas.md` | 경제 수식·표 보충 |
 | 참고_08 | `references/econ-practice.md` | [경제풀이]·[힌트] 규칙: 자력도, 힌트 사다리, 드라이브 교재 찾기, 백지 재풀이, 주간 추이 |
 | 참고_09 | `references/roadmap-2027.md` | 2027 일정·단계별 기본값 |
+| 참고_10 | `references/textbook-problem-index.md` | 스캔본 경제 교재 문제 번호 → PDF 쪽 색인 (교재 조각 찾을 때) |
 | 기출원문_* | `references/exam-texts/` | 기출 원문 텍스트 |
 
 ### 스크립트·자산
