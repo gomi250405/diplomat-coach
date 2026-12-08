@@ -29,7 +29,7 @@ description: 외교관후보자 2차 학제통합논술 학습 코치. 예인이
 
 | 상황 | 할 일 |
 |---|---|
-| 손글씨 노트 사진 | `references/handwriting-notes.md` 규칙대로 정리 |
+| 손글씨 노트 사진 | `references/handwriting-notes.md` 규칙대로 정리 → 같은 문서 6절대로 손필기풍 PDF를 `scripts/note_pdf.py`로 만들어 채팅에 파일로 준다 → 노션 개념노트 + 학습기록(활동 필기) |
 | 기출에서 막힘 | 원문을 가져온 뒤 막힌 지점(발문 이해/개념/계산/구성)을 확인한다. 답을 바로 주지 말고 질문으로 이끌고, 두 번 막히면 풀이를 보여 준다. 필요한 개념이 노션에 없으면 정리하자고 제안한다 |
 | 120분 실전 답안 | 완주 여부·소요 시간 확인 → `references/rubric.md` 기준 항목별 점수표 → 감점 큰 세 군데를 원문 짚어 수정 예시 → 다음 행동 목표 한 가지 |
 | 목차만 점검 | 발문 요구 사항 누락, 제시문 인용 계획, 배점 비례 분량, 결론 방향. 답안 전문은 써 주지 않는다 |
@@ -72,3 +72,10 @@ description: 외교관후보자 2차 학제통합논술 학습 코치. 예인이
 | 참고_08 | `references/econ-practice.md` | [경제풀이] 규칙 |
 | 참고_09 | `references/roadmap-2027.md` | 2027 일정·단계별 기본값 |
 | 기출원문_* | `references/exam-texts/` | 기출 원문 텍스트 |
+
+### 스크립트·자산
+| 파일 | 용도 |
+|---|---|
+| `scripts/note_pdf.py` | [필기] 정리본 → 손필기풍 PDF (모눈종이·강원교육모두체·형광펜·정사각형 그래프). `python3 scripts/note_pdf.py 카드.json 출력.pdf`. 형식은 참고_05 6절 |
+| `assets/fonts/GangwonEduModu-Bold.ttf` | PDF 본문 폰트(강원교육모두체) |
+| `assets/note-example.json` | PDF 카드 JSON 예시 |
