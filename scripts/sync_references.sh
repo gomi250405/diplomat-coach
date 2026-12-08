@@ -19,6 +19,7 @@ MAP=(
   "docs/참고_07_경제수식보충_2023-2025.md|econ-formulas.md"
   "docs/참고_08_경제풀이.md|econ-practice.md"
   "docs/참고_09_합격로드맵_2027.md|roadmap-2027.md"
+  "docs/참고_10_교재문항색인.md|textbook-problem-index.md"
 )
 # 코치 지침 원본: instructions/ 의 가장 높은 버전
 INSTR=$(ls instructions/예인_프로젝트_지침_v*.md | sort -V | tail -1)
