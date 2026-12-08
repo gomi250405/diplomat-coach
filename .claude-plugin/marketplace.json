@@ -9,7 +9,7 @@
       "name": "diplomat-coach",
       "source": "./plugins/diplomat-coach",
       "description": "외교원 2차 학습 코치 스킬 묶음 (diplomat-essay-coach)",
-      "version": "0.11.0"
+      "version": "0.11.1"
     },
     {
       "name": "coach-admin",
